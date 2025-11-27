@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>{{ post.title }}</title>
+        <link rel="stylesheet" href="{{ STATIC_URL }}/static/css/article.css">
+    </head>
+    <body class="article">
+        <div class="header">
+            {% load static %}
+            <img src="{% static 'image.png' %}" height=30px>
+
+            {% if user.is_anonymous %}
+                <a style="font-size:22px;" href="{% url 'register' %}">Зарегистрироваться<a>
+                <a style="font-size:22px;" href="{% url 'login' %}">Войти<a>
+            {% endif %}
+
+            {% if not user.is_anonymous %}
+                <a style="font-size:22px;" href="{% url 'logout' %}">Выйти<a>
+            {% endif %}
+        </div>
+        <div class="article-header">
+            <h1 class="post-title">{{ post.title }}</h1>
+            <div class="article-info">
+                <div class="article-author">{{ post.author.username }}</div>
+                <div class="article-created-date">{{ post.created_date }}</div>
+            </div>
+            <p class="article-text">{{ post.text }}</p>
+            <a style="font-size:22px;" href="{% url 'archive' %}">Все записи</a>
+        </div>
+    </body>
+</html>

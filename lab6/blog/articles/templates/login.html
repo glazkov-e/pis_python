@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Django Public Blog - Вход</title>
+        <link rel="stylesheet" href="{{ STATIC_URL }}/static/css/article.css">
+    </head>
+    <body>
+        <div class="content">
+            <h1>Вход</h1>
+            <form method="POST">{% csrf_token %}
+                <ul>
+                    <li>
+                        <input size="50" type="text" name="username" placeholder="Логин" value="{{ form.username }}">
+                    </li>
+                    <hr style="border: 0px">
+
+                    <li>
+                        <input size="50" type="password" name="password" placeholder="Пароль" value="{{ form.password }}">
+                    </li>
+
+                    <li>
+                        <input type="submit" value="Войти">
+                    </li>
+                </ul>
+            </form>
+            {{ form.errors }}
+        </div>
+    </body>
+</html>
